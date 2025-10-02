@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task-2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Priyanshu</h1>
+            <h1>Web Development Internship Task-2</h1>
+            <p class="subtitle">HTML, CSS, JavaScript & DOM Manipulation Showcase</p>
+        </header>
+
+        <div class="main-grid">
+            <div class="card">
+                <h2>📧 Contact Form</h2>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                        <div class="error" id="nameError">Name must be at least 2 characters long</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                        <div class="error" id="emailError">Please enter a valid email address</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                        <div class="error" id="phoneError">Please enter a valid phone number</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select a subject</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="project">Project Discussion</option>
+                            <option value="collaboration">Collaboration</option>
+                            <option value="feedback">Feedback</option>
+                        </select>
+                        <div class="error" id="subjectError">Please select a subject</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="4" required placeholder="Tell us about your project or inquiry..."></textarea>
+                        <div class="error" id="messageError">Message must be at least 10 characters long</div>
+                    </div>
+
+                    <button type="submit" class="btn">Send Message ✉️</button>
+                    <div class="success" id="formSuccess">Message sent successfully! 🎉</div>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>✅ Dynamic To-Do List</h2>
+                <div class="task-input-container">
+                    <input type="text" id="taskInput" placeholder="Enter a new task..." maxlength="100">
+                    <button class="btn btn-small" onclick="addTask()">Add Task ➕</button>
+                </div>
+                <div class="task-list" id="taskList"></div>
+                <p style="text-align: center; color: #666; margin-top: 20px;">
+                    <small>Total tasks: <span id="taskCount">0</span> | Completed: <span id="completedCount">0</span></small>
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🖼️ Dynamic Image Gallery</h2>
+            <div class="gallery-controls">
+                <input type="file" id="imageInput" accept="image/*" multiple style="display: none;">
+                <button class="btn" onclick="document.getElementById('imageInput').click()">Upload Images 📸</button>
+                <button class="btn" onclick="addSampleImages()">Add Sample Images 🎨</button>
+                <button class="btn btn-danger" onclick="clearGallery()">Clear Gallery 🗑️</button>
+            </div>
+            <div class="gallery-grid" id="galleryGrid"></div>
+            <p style="text-align: center; color: #666; margin-top: 20px;">
+                <small>Gallery items: <span id="galleryCount">0</span></small>
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
